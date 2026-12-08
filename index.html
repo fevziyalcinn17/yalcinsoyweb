@@ -119,9 +119,9 @@ p{margin:0 0 1em}
 .svc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 .card{position:relative;grid-column:span 2;border-radius:6px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;isolation:isolate;text-decoration:none}
 .card:nth-child(1),.card:nth-child(2){grid-column:span 3;min-height:460px}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card img{position:absolute;left:0;right:0;top:-12%;width:100%;height:124%;transform:translateY(var(--py,0px));object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,11,10,0) 35%,rgba(12,11,10,.9))}
-.card:hover img{transform:scale(1.06)}
+.card:hover img{transform:translateY(var(--py,0px)) scale(1.06)}
 .card .in{padding:26px}
 .card h3{margin-bottom:8px}
 .card p{margin:0;font-size:15px;color:#ddd3c3}
@@ -238,6 +238,57 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 @media(max-width:960px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.diffs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.diffs{grid-template-columns:1fr}.stat{padding:22px 14px 20px}}
 
+/* manifesto: scroll-lit words */
+#soz{background:var(--bg);padding:clamp(90px,14vw,190px) 0}
+.mani{font-family:Archivo;font-weight:600;font-stretch:112%;font-size:clamp(30px,4.6vw,66px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:22ch}
+.mani .w{opacity:.14;transition:opacity .25s,color .25s}
+.mani .w.on{opacity:1}
+.mani .w.hl.on{color:var(--corten)}
+.mani-sig{display:flex;align-items:center;gap:14px;margin-top:40px;color:var(--mute);font-size:14px}
+.mani-sig::before{content:"";width:48px;height:1.5px;background:var(--corten)}
+
+/* blueprint -> reality */
+#cizim{position:relative;height:320vh;background:#0f1a24}
+.bp{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0f1d2b}
+.bp-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(150,200,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(150,200,255,.09) 1px,transparent 1px),linear-gradient(rgba(150,200,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(150,200,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;transform:scale(var(--gs,1.15));transition:transform .2s linear}
+.bp svg{position:absolute;left:50%;top:58%;width:min(1000px,92vw);transform:translate(-50%,-50%);overflow:visible}
+.bp svg .d{fill:none;stroke:#cfe6ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--o,1);filter:drop-shadow(0 0 6px rgba(140,200,255,.55))}
+.bp svg .t{fill:#9cc7f0;font:600 13px Inter,sans-serif;letter-spacing:.12em;opacity:var(--to,0)}
+.bp svg .ax{fill:none;stroke:#9cc7f0;stroke-width:1;opacity:var(--to,0)}
+.bp-photo{position:absolute;inset:0;clip-path:circle(var(--r,0%) at 50% 55%)}
+.bp-photo img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--k,0)*.2))}
+.bp-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,8,.7),transparent 45%),linear-gradient(180deg,rgba(10,9,8,.5),transparent 30%,transparent 60%,rgba(10,9,8,.75))}
+.bp-txt{position:absolute;z-index:3;left:max(5vw,18px);top:clamp(90px,14vh,140px);max-width:520px}
+.bp-txt .eyebrow{color:#9cc7f0;transition:color .6s}
+.bp.real .bp-txt .eyebrow{color:#ffd9b0}
+.bp-txt h2,.bp-txt .eyebrow{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.bp-txt h2{font-size:clamp(34px,5vw,64px)}
+.bp-txt h2 em{font-style:normal;color:#9cc7f0;transition:color .6s}
+.bp.real .bp-txt h2 em{color:#ffd9b0}
+.bp-st{position:absolute;z-index:3;right:max(5vw,18px);bottom:clamp(30px,7vh,70px);display:flex;gap:8px}
+.bp-st span{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid rgba(156,199,240,.35);color:#9cc7f0;transition:.4s}
+.bp-st span.on{background:#9cc7f0;color:#0f1d2b;border-color:#9cc7f0}
+.bp.real .bp-st span.on{background:var(--corten);border-color:var(--corten);color:#fff}
+.bp-cap{position:absolute;z-index:3;left:max(5vw,18px);bottom:clamp(30px,7vh,70px);font-size:15px;color:#efe6d6;max-width:40ch;opacity:var(--k,0)}
+@media(max-width:700px){.bp svg{top:60%;width:128vw}.bp-st{left:max(5vw,18px);right:auto;bottom:auto;top:calc(clamp(90px,14vh,140px) + 150px)}}
+
+/* before / after */
+#oncesonra{background:var(--bg2)}
+.ba{position:relative;margin-top:44px;border-radius:10px;overflow:hidden;aspect-ratio:16/8;user-select:none;touch-action:pan-y;cursor:ew-resize;--x:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .af{clip-path:inset(0 0 0 var(--x))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 24px rgba(255,200,140,.8);pointer-events:none}
+.ba .hd i{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(18,17,15,.7);backdrop-filter:blur(8px);border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:18px;letter-spacing:4px;color:#fff}
+.ba .lb{position:absolute;top:18px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(18,17,15,.6);backdrop-filter:blur(6px);pointer-events:none}
+.ba .lb.l{left:18px}.ba .lb.r{right:18px;background:var(--corten)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible){outline:2px solid var(--corten);outline-offset:4px}
+@media(max-width:700px){.ba{aspect-ratio:4/3}}
+
+/* footer wordmark */
+.wm{background:#0d0c0b;overflow:hidden;padding:clamp(40px,6vw,80px) 0 0;text-align:center}
+.wm div{font-family:Archivo;font-weight:800;font-stretch:125%;font-size:clamp(40px,12.6vw,210px);line-height:.78;letter-spacing:.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(236,227,211,.25);background:linear-gradient(90deg,var(--corten),#ffd9b0) 0 0/var(--f,0%) 100% no-repeat;-webkit-background-clip:text;background-clip:text;transform:translateY(calc((1 - var(--k,0))*40%))}
+
 /* process */
 #surec{background:var(--bg)}
 .steps{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -281,7 +332,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .card.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .diff.rv{transition:opacity 1s,transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .diff.rv.in:hover{transform:translateY(-6px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.marq .tr,.fab .wa::after{animation:none}.rv,.gw,.about .pic,.about .pic img,.sw>span,.brand .ch{opacity:1;transform:none;transition:none;clip-path:none;filter:none}#pre{display:none}.cur,.dot{display:none}}
+@media(prefers-reduced-motion:reduce){.mani .w{opacity:1}#cizim{height:auto}.bp{position:relative}.bp-photo{clip-path:none}.wm div{transform:none}html{scroll-behavior:auto}.grain,.marq .tr,.fab .wa::after{animation:none}.rv,.gw,.about .pic,.about .pic img,.sw>span,.brand .ch{opacity:1;transform:none;transition:none;clip-path:none;filter:none}#pre{display:none}.cur,.dot{display:none}}
 </style>
 </head>
 <body>
@@ -362,6 +413,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
+<section id="soz" aria-label="Sözümüz">
+  <div class="wrap">
+    <span class="eyebrow rv">Sözümüz</span>
+    <p class="mani" id="mani">Bir yapı, beton ve taştan önce verilen bir sözle başlar. Biz o sözü çizimde verir, şantiyede tutar, anahtarı teslim ettiğimiz gün de unutmayız.</p>
+    <div class="mani-sig rv">Yalçınsoy İnşaat Mühendislik Mimarlık</div>
+  </div>
+</section>
+
 <section class="band" id="faaliyet">
   <div class="wrap">
     <div class="shead rv"><h2>Faaliyet alanlarımız</h2><p class="mute">Beş ana alanda, kendi ekibimiz ve makine parkımızla üretiyoruz.</p></div>
@@ -375,6 +434,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
+
+<section id="cizim" aria-label="Çizimden gerçeğe">
+  <div class="bp" id="bp">
+    <div class="bp-grid"></div>
+    <svg viewBox="0 0 1000 560" aria-hidden="true" id="bpsvg">
+      <path class="d" pathLength="1" d="M40 500H960"/>
+      <path class="d" pathLength="1" d="M170 500V250H560V500"/>
+      <path class="d" pathLength="1" d="M140 262 365 120 590 262"/>
+      <path class="d" pathLength="1" d="M560 500V330H850V500"/>
+      <path class="d" pathLength="1" d="M540 340 705 270 870 340"/>
+      <path class="d" pathLength="1" d="M470 168V95H515V196"/>
+      <path class="d" pathLength="1" d="M215 300H305V385H215ZM260 300V385"/>
+      <path class="d" pathLength="1" d="M420 300H510V385H420ZM465 300V385"/>
+      <path class="d" pathLength="1" d="M325 500V395Q365 360 405 395V500"/>
+      <path class="d" pathLength="1" d="M600 380H810V470H600ZM670 380V470M740 380V470"/>
+      <path class="d" pathLength="1" d="M300 500 290 520H440L430 500"/>
+      <path class="d" pathLength="1" d="M170 420H560M170 440H325M405 440H560"/>
+      <path class="d" pathLength="1" d="M70 500Q60 430 95 400Q85 360 120 350Q150 330 160 370Q190 390 170 430Q180 470 150 500M110 500V455"/>
+      <path class="d" pathLength="1" d="M935 500Q950 440 915 415Q925 380 895 370Q865 360 862 395Q845 420 870 450V500"/>
+      <g class="ax"><path d="M170 545H850M170 538V552M560 538V552M850 538V552"/></g>
+      <text class="t" x="40" y="535">GÖRÜNÜŞ</text>
+    </svg>
+    <div class="bp-photo" id="bpPhoto"><img src="img/p/duzagac-1.jpg" alt="Çizimden gerçeğe dönüşen DüzAğaç House" loading="lazy"></div>
+    <div class="bp-txt"><span class="eyebrow">Tasarım + uygulama</span><h2>Çizimden <em id="bpW">gerçeğe</em></h2></div>
+    <div class="bp-st"><span class="on">Çizim</span><span>Proje</span><span>Yapı</span></div>
+    <p class="bp-cap">DüzAğaç House: ekibimizin kendi tasarlayıp inşa ettiği yapılardan biri.</p>
+  </div>
+</section>
 
 <section class="band" id="fark">
   <div class="wrap">
@@ -414,6 +501,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="shead rv"><h2>Projelerimiz</h2><p class="mute">Tasarlayıp inşa ettiğimiz yapılardan seçmeler. Her projenin kendi sayfasında tüm detaylar yer alıyor.</p></div>
     <div class="plist" id="plist"></div>
     <div class="more" id="more"></div>
+  </div>
+</section>
+
+<section class="band" id="oncesonra">
+  <div class="wrap">
+    <div class="shead"><div><span class="eyebrow rv">Önce / Sonra</span><h2 class="split">Farkı kendiniz görün</h2></div><p class="mute rv">Çizgiyi sağa sola sürükleyin: çatısı çökmüş taş yapı ile restorasyon sonrası hali.</p></div>
+    <div class="ba rv" id="ba">
+      <img src="img/s/s0.jpg" alt="Restorasyon öncesi taş yapı" loading="lazy">
+      <img class="af" src="img/s/sA.jpg" alt="Restorasyon sonrası aynı yapı" loading="lazy">
+      <span class="lb l">Önce</span><span class="lb r">Sonra</span>
+      <div class="hd"><i>‹›</i></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
+    </div>
   </div>
 </section>
 
@@ -457,6 +557,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <button class="top" id="toTop" type="button" aria-label="Başa dön"><svg class="r" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/></svg>↑</button>
 </div>
 
+<div class="wm" aria-hidden="true"><div id="wm">YALÇINSOY</div></div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Yalçınsoy İnş. Müh. Mim. San. Tic. Ltd. Şti.</span><span>Ayvacık / Çanakkale</span></div></footer>
 
 <script>
@@ -596,6 +697,47 @@ const frame2=()=>{
 let t2=false;
 addEventListener('scroll',()=>{if(!t2){t2=true;requestAnimationFrame(()=>{t2=false;frame2()})}},{passive:true});
 addEventListener('resize',frame2);frame2();
+
+/* ---------- manifesto words ---------- */
+const mani=document.getElementById('mani');
+const HL=['sözle','sözü','tutar,','unutmayız.'];
+mani.innerHTML=mani.textContent.trim().split(/\s+/).map(w=>`<span class="w${HL.includes(w)?' hl':''}">${w}</span>`).join(' ');
+const mws=[...mani.querySelectorAll('.w')];
+/* ---------- blueprint ---------- */
+const cz=document.getElementById('cizim'),bpEl=document.getElementById('bp'),bpPaths=[...bpEl.querySelectorAll('.d')],bpSt=[...bpEl.querySelectorAll('.bp-st span')];
+/* ---------- before / after ---------- */
+const ba=document.getElementById('ba'),bai=ba.querySelector('input');
+const setBA=v=>ba.style.setProperty('--x',v+'%');
+bai.addEventListener('input',()=>setBA(bai.value));
+let baHint=false;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!baHint&&!reduce){baHint=true;o.disconnect();const st=performance.now();
+ const an=now=>{const t=(now-st)/1800;if(t>1||ba.dataset.touched){if(!ba.dataset.touched){setBA(50);bai.value=50}return}setBA(50+Math.sin(t*Math.PI*2)*22);requestAnimationFrame(an)};requestAnimationFrame(an)}}),{threshold:.5}).observe(ba);
+['pointerdown','keydown'].forEach(ev=>bai.addEventListener(ev,()=>ba.dataset.touched=1));
+/* ---------- scroll-linked effects ---------- */
+const cards=[...document.querySelectorAll('.card')],wm=document.getElementById('wm');
+const frame3=()=>{
+ const vh=innerHeight;
+ /* manifesto */
+ const mr=mani.getBoundingClientRect(),mp=reduce?1:cl((vh*.85-mr.top)/(mr.height+vh*.35));
+ const lit=Math.round(mp*mws.length);mws.forEach((w,i)=>w.classList.toggle('on',i<lit));
+ /* blueprint */
+ const cr=cz.getBoundingClientRect(),bp=reduce?1:cl(-cr.top/(cr.height-vh));
+ const dp=cl(bp/.55),n=bpPaths.length;
+ bpPaths.forEach((pa,i)=>{const s0=i/n*.6;pa.style.setProperty('--o',1-cl((dp-s0)/.4))});
+ bpEl.style.setProperty('--to',cl((bp-.05)/.2));
+ bpEl.style.setProperty('--gs',1.15-bp*.15);
+ const k=cl((bp-.58)/.32);bpEl.style.setProperty('--k',k);bpEl.style.setProperty('--r',(k*k*(3-2*k)*80)+'%');
+ bpEl.classList.toggle('real',k>.5);
+ const st=k>.5?2:bp>.3?1:0;bpSt.forEach((s,i)=>s.classList.toggle('on',i===st));
+ /* card parallax */
+ if(!reduce)cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const t=(r.top+r.height/2-vh/2)/vh;c.style.setProperty('--py',(t*-36)+'px')});
+ /* footer wordmark */
+ const wr=wm.getBoundingClientRect(),wk=reduce?1:cl((vh-wr.top)/wr.height);
+ wm.style.setProperty('--k',wk);wm.style.setProperty('--f',(wk*100)+'%');
+};
+let t3=false;
+addEventListener('scroll',()=>{if(!t3){t3=true;requestAnimationFrame(()=>{t3=false;frame3()})}},{passive:true});
+addEventListener('resize',frame3);frame3();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
