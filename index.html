@@ -238,50 +238,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 @media(max-width:960px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.diffs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.diffs{grid-template-columns:1fr}.stat{padding:22px 14px 20px}}
 
-/* technical */
-#teknik{background:var(--bg2);position:relative}
-.tech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
-.stack{position:relative;height:clamp(420px,52vw,600px);perspective:1800px}
-.iso{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-40deg)}
-.ly{--t:18px;position:absolute;width:clamp(200px,22vw,290px);height:clamp(200px,22vw,290px);transform-style:preserve-3d;cursor:pointer;transform:translate(-50%,-50%) translateZ(var(--z,0px));transition:transform .2s linear,filter .4s}
-.ly .f{position:absolute;inset:0;background:var(--tex);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:filter .4s}
-.ly .e1,.ly .e2{position:absolute;background:var(--edge)}
-.ly .e1{left:0;right:0;top:100%;height:var(--t);transform-origin:top;transform:rotateX(-90deg)}
-.ly .e2{top:0;bottom:0;left:100%;width:var(--t);transform-origin:left;transform:rotateY(90deg);filter:brightness(.75)}
-.stack.has .ly:not(.on) .f{filter:saturate(.35) brightness(.55)}
-.ly.on .f{box-shadow:inset 0 0 0 2px #ffd9b0,0 0 60px rgba(255,190,120,.35)}
-.ly1{--tex:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.35) 46px 48px),repeating-linear-gradient(90deg,#b8aa92 0 62px,#a79880 62px 64px,#c4b69d 64px 118px,rgba(0,0,0,.3) 118px 120px);--edge:#8d806b}
-.ly2{--tex:repeating-linear-gradient(45deg,#2b2d31 0 6px,#25272a 6px 12px);--edge:#1b1c1f}
-.ly3{--tex:repeating-linear-gradient(80deg,#c9b35a 0 2px,#b59f48 2px 5px,#d4bf67 5px 7px),#c4ae55;--edge:#9a8738}
-.ly4{--tex:linear-gradient(90deg,transparent 0 18%,#6c737b 18% 22%,transparent 22% 78%,#6c737b 78% 82%,transparent 82%),linear-gradient(#545b62,#3e444a);--edge:#30353a}
-.ly5{--tex:linear-gradient(135deg,#efebe4,#d9d3c8);--edge:#bdb6aa}
-.legend{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:2px;counter-reset:l}
-.legend li{counter-increment:l}
-.legend button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:baseline;padding:14px 14px;border-radius:8px;border:1px solid transparent;transition:background .3s,border-color .3s}
-.legend button::before{content:"0" counter(l);font-family:Archivo;font-weight:600;font-size:13px;color:var(--mute)}
-.legend button b{font-family:Archivo;font-stretch:108%;font-size:17px;font-weight:600}
-.legend button i{font-style:normal;font-size:12.5px;color:var(--mute)}
-.legend button small{grid-column:2/4;font-size:14px;color:var(--mute);display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
-.legend button small>span{overflow:hidden}
-.legend button.on{background:rgba(236,227,211,.05);border-color:var(--line)}
-.legend button.on::before{color:var(--corten)}
-.legend button.on small{grid-template-rows:1fr}
-.legend button.on i{color:#ffd9b0}
-.dim{position:absolute;left:6%;bottom:6%;font-size:12px;color:var(--mute);letter-spacing:.08em}
-.dim b{display:block;font-family:Archivo;font-size:30px;color:var(--stone);font-stretch:118%;letter-spacing:0}
-.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(64px,8vw,110px)}
-.sy{border-top:2px solid var(--corten);padding-top:22px}
-.sy h3{margin-bottom:6px}
-.sy>p{font-size:15px;color:var(--mute)}
-.sy dl{margin:16px 0 0;display:grid;gap:0}
-.sy dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.sy dt{color:var(--mute)}
-.sy dd{margin:0;text-align:right;font-weight:500}
-.norms{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
-.norms span{font-size:13px;padding:9px 14px;border:1px solid var(--line);border-radius:6px;color:var(--stone);background:rgba(18,17,15,.5)}
-.norms span b{color:var(--corten);font-weight:600;margin-right:6px}
-@media(max-width:900px){.tech{grid-template-columns:1fr}.sys{grid-template-columns:1fr}.stack{height:460px;margin-bottom:10px}.dim{bottom:0;left:0}.iso{top:44%}}
-
 /* process */
 #surec{background:var(--bg)}
 .steps{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -338,7 +294,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <li><a href="#hakkimizda">Hakkımızda</a></li>
     <li><a href="#faaliyet">Hizmetler</a></li>
     <li><a href="#fark">Farkımız</a></li>
-    <li><a href="#teknik">Teknik</a></li>
     <li class="dd"><a href="#projeler" aria-haspopup="true">Projeler <span aria-hidden="true">▾</span></a>
       <ul class="sub">
         <li><a href="https://duzagac.yalcinsoy.com">DüzAğaç House<small>Demirciköy, Ayvacık</small></a></li>
@@ -427,7 +382,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="stats rv">
       <div class="stat"><b><span data-to="5">0</span></b><span>Ana faaliyet alanı, tek çatı altında</span></div>
       <div class="stat"><b><span data-to="100">0</span><em>%</em></b><span>Kendi bünyesinde tasarım ve uygulama</span></div>
-      <div class="stat"><b><span data-to="50">0</span><em>cm</em></b><span>Çelik konutlarda yalıtımlı dış duvar kalınlığı</span></div>
+      <div class="stat"><b><span data-to="50">0</span><em>cm</em></b><span>Korubaşı Steel House'un yalıtımlı dış duvarı</span></div>
       <div class="stat"><b><span data-to="360">0</span><em>°</em></b><span>Daha inşaat başlamadan sanal tur ve 3D model</span></div>
     </div>
     <div class="diffs">
@@ -435,52 +390,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <article class="diff rv"><span class="n">02</span><svg viewBox="0 0 48 48"><path d="M6 36h22l4-8h10v8h-4"/><circle cx="12" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><path d="M14 28 26 10l8 4"/><path d="M26 10l-6 4"/></svg><h3>Kendi makine parkımız</h3><p>Hafriyattan altyapıya kendi iş makinelerimizle çalışıyoruz. Taşeron bekleyerek takvim kaybetmiyoruz.</p></article>
       <article class="diff rv"><span class="n">03</span><svg viewBox="0 0 48 48"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><h3>Önce dijitalde inşa ediyoruz</h3><p>3D model, gündüz-gece görselleri ve 360° turla yapınızı temel atılmadan önce gezersiniz. Kararlar kâğıt üzerinde değil, ekranda verilir.</p></article>
       <article class="diff rv"><span class="n">04</span><svg viewBox="0 0 48 48"><path d="M8 40V20M16 40V12M24 40V24M32 40V8M40 40V16"/><path d="M4 40h40"/></svg><h3>Deprem bölgesine göre hesap</h3><p>Çanakkale yüksek deprem tehlikesi taşıyan bir bölge. Taşıyıcı sistemi zemin etüdüne ve güncel deprem yönetmeliğine göre kurguluyoruz.</p></article>
-      <article class="diff rv"><span class="n">05</span><svg viewBox="0 0 48 48"><path d="M24 6c8 8 12 14 12 20a12 12 0 0 1-24 0c0-6 4-12 12-20z"/><path d="M24 44V26l-6-6M24 32l6-6"/></svg><h3>Enerji verimli kabuk</h3><p>Taşyünü yalıtım, ısı köprüsüz detaylar ve yerden ısıtma. Kışın ısınan, yazın serin kalan, faturası düşük yapılar.</p></article>
+      <article class="diff rv"><span class="n">05</span><svg viewBox="0 0 48 48"><path d="M24 6c8 8 12 14 12 20a12 12 0 0 1-24 0c0-6 4-12 12-20z"/><path d="M24 44V26l-6-6M24 32l6-6"/></svg><h3>Enerji verimli kabuk</h3><p>Enerji verimli ve çevreye saygılı yapılar tasarlıyor, yalıtım ve ısıtma çözümlerini projeyle birlikte planlıyoruz.</p></article>
       <article class="diff rv"><span class="n">06</span><svg viewBox="0 0 48 48"><path d="M8 40V22a16 16 0 0 1 32 0v18"/><path d="M16 40V24a8 8 0 0 1 16 0v16"/><path d="M4 40h40M8 30h8M32 30h8"/></svg><h3>Taşın dilinden anlıyoruz</h3><p>Tarihi yapı restorasyonundan doğal taş cepheye: rölöve, sağlamlaştırma ve taş işçiliği ekibimizin uzmanlık alanı.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="teknik">
-  <div class="wrap">
-    <div class="tech">
-      <div class="stack" id="stack" aria-hidden="true">
-        <div class="iso" id="iso">
-          <div class="ly ly5" data-l="4"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
-          <div class="ly ly4" data-l="3"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
-          <div class="ly ly3" data-l="2"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
-          <div class="ly ly2" data-l="1"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
-          <div class="ly ly1" data-l="0"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
-        </div>
-        <div class="dim">TOPLAM DUVAR KESİTİ<b>~50 cm</b></div>
-      </div>
-      <div>
-        <span class="eyebrow rv">Teknik detay</span>
-        <h2 class="split">Bir duvarın içinde neler var?</h2>
-        <p class="mute rv" style="margin-top:18px">Korubaşı Steel House'ta uyguladığımız çelik konut dış duvarını katman katman açtık. Gördüğünüz cephenin arkasında depreme, yangına, neme ve soğuğa karşı çalışan bir sistem var.</p>
-        <ol class="legend" id="legend">
-          <li><button type="button" data-l="0"><b>Doğal taş kaplama</b><i>Dış kabuk</i><small><span>Bölgenin taşıyla kuru taş işçiliği. Yapıyı yağmur ve güneşten korur, köy dokusuyla bütünleşir.</span></small></button></li>
-          <li><button type="button" data-l="1"><b>Su ve rüzgâr bariyeri</b><i>Membran</i><small><span>Nefes alan membran suyu dışarıda tutar, duvarın içindeki nemin dışarı çıkmasına izin verir.</span></small></button></li>
-          <li><button type="button" data-l="2"><b>Taşyünü yalıtım</b><i>A1 · yanmaz</i><small><span>A1 sınıfı yanmaz taşyünü; ısı ve ses yalıtımını aynı katmanda sağlar, yangında alev iletmez.</span></small></button></li>
-          <li><button type="button" data-l="3"><b>Sıcak haddelenmiş çelik taşıyıcı</b><i>Taşıyıcı sistem</i><small><span>Radye temele ankrajlı, sünek çelik iskelet. Deprem enerjisini esneyerek sönümler; hafif olduğu için temele daha az yük bindirir.</span></small></button></li>
-          <li><button type="button" data-l="4"><b>İç kaplama ve buhar dengeleyici</b><i>İç yüzey</i><small><span>Buhar dengeleyici ve iç kaplama levhası. Yoğuşmayı önler, tesisatı duvar içinde düzenli taşır.</span></small></button></li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="sys">
-      <div class="sy rv"><h3>Çelik yapı</h3><p>Hızlı, hafif ve deprem karşısında sünek.</p><dl><div><dt>Taşıyıcı</dt><dd>Sıcak haddelenmiş profil</dd></div><div><dt>Temel</dt><dd>Radye</dd></div><div><dt>Yangın</dt><dd>A1 taşyünü yalıtım</dd></div><div><dt>Kullanım</dt><dd>Konut, fabrika, depo</dd></div></dl></div>
-      <div class="sy rv"><h3>Betonarme</h3><p>Çok katlı konut ve kamusal yapılar için.</p><dl><div><dt>Taşıyıcı</dt><dd>Perde + çerçeve</dd></div><div><dt>Temel</dt><dd>Zemin etüdüne göre</dd></div><div><dt>Kontrol</dt><dd>Beton numune ve test</dd></div><div><dt>Kullanım</dt><dd>Toplu konut, site</dd></div></dl></div>
-      <div class="sy rv"><h3>Taş ve restorasyon</h3><p>Tarihi dokuya saygılı, geri dönüşebilir müdahale.</p><dl><div><dt>Başlangıç</dt><dd>Rölöve ve belgeleme</dd></div><div><dt>Müdahale</dt><dd>Sağlamlaştırma, enjeksiyon</dd></div><div><dt>Yeni ek</dt><dd>Hafif çelik-cam</dd></div><div><dt>Kullanım</dt><dd>Konut, otel, ofis</dd></div></dl></div>
-    </div>
-
-    <div class="norms rv" aria-label="Uyduğumuz yönetmelik ve standartlar">
-      <span><b>TBDY 2018</b>Türkiye Bina Deprem Yönetmeliği</span>
-      <span><b>TS 500</b>Betonarme yapılar</span>
-      <span><b>ÇYY 2018</b>Çelik yapılar yönetmeliği</span>
-      <span><b>TS 825</b>Binalarda ısı yalıtımı</span>
-      <span><b>BEP-TR</b>Enerji kimlik belgesi</span>
-      <span><b>6331</b>İş sağlığı ve güvenliği</span>
     </div>
   </div>
 </section>
@@ -665,29 +576,14 @@ if(fine&&!reduce){
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;cur.style.opacity=dot.style.opacity=1},{passive:true});
  document.addEventListener('pointerleave',()=>{cur.style.opacity=dot.style.opacity=0});
  const loop=()=>{cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
- document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button,.gal,.ly'))});
+ document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button,.gal'))});
 }
 
-/* ---------- exploded wall section ---------- */
-const stack=document.getElementById('stack'),lys=[...stack.querySelectorAll('.ly')],lgb=[...document.querySelectorAll('#legend button')];
-let pinned=-1;
-const setL=i=>{lys.forEach(l=>l.classList.toggle('on',+l.dataset.l===i));lgb.forEach(b=>b.classList.toggle('on',+b.dataset.l===i));stack.classList.toggle('has',i>=0)};
-lgb.forEach(b=>{b.addEventListener('click',()=>{pinned=+b.dataset.l;setL(pinned)});b.addEventListener('mouseenter',()=>setL(+b.dataset.l));b.addEventListener('mouseleave',()=>setL(pinned))});
-lys.forEach(l=>l.addEventListener('click',()=>{pinned=+l.dataset.l;setL(pinned)}));
-setL(0);pinned=0;
-const tech=document.getElementById('teknik'),steps=document.getElementById('steps'),stepEls=[...steps.children];
+const steps=document.getElementById('steps'),stepEls=[...steps.children];
 const fab=document.getElementById('fab'),toTop=document.getElementById('toTop');
 toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
-let lastAuto=-1;
 const frame2=()=>{
  const vh=innerHeight;
- /* explode as the section crosses the viewport */
- const r=stack.getBoundingClientRect();const k=reduce?1:cl((vh-r.top)/(vh*0.9));
- const gap=8+58*(1-Math.pow(1-k,3));
- lys.forEach((l,i)=>{const n=4-i;l.style.setProperty('--z',((n-2)*gap)+'px')});
- /* auto-highlight layer while scrolling through, unless user picked one */
- const a=Math.min(4,Math.floor(cl((vh*.55-r.top)/(r.height*.9))*5));
- if(a!==lastAuto&&r.top<vh*.55&&r.bottom>0){lastAuto=a;pinned=a;setL(a)}
  /* process line */
  const sr=steps.getBoundingClientRect(),pp=cl((vh*.8-sr.top)/(sr.height+vh*.2));
  steps.style.setProperty('--pp',pp);
