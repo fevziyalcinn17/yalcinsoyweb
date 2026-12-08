@@ -148,11 +148,7 @@ p{margin:0 0 1em}
 .chips li{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid rgba(27,26,23,.2)}
 .plink{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--corten);padding-bottom:3px}
 .plink:hover{color:var(--corten)}
-.more{margin-top:clamp(64px,8vw,110px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.mini .gal img{aspect-ratio:4/3}
-.mini h3{font-size:22px;margin:16px 0 6px}
-.mini p{font-size:15px;color:#4a453e;margin:0}
-@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-child(even) .gal{order:0}.more{grid-template-columns:1fr}}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-child(even) .gal{order:0}}
 
 /* reviews */
 #gorusler{background:var(--bg)}
@@ -500,7 +496,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap">
     <div class="shead rv"><h2>Projelerimiz</h2><p class="mute">İnşa ettiğimiz ve tasarladığımız yapılardan seçmeler. Her projenin kendi sayfasında tüm detaylar yer alıyor.</p></div>
     <div class="plist" id="plist"></div>
-    <div class="more" id="more"></div>
   </div>
 </section>
 
@@ -570,14 +565,8 @@ const P=[
  {id:'hamdibey',name:'Hamdibey Konutları',loc:'Ayvacık / Çanakkale',url:'https://hamdibey.yalcinsoy.com',imgs:['hamdibey-1','hamdibey-2','hamdibey-3'],
   txt:'Ayvacık\'ta çok katlı konut projesi. Proje sayfasında gündüz, gün batımı ve gece görünümleri, 360° fotoğraf ve 3D model ile daireleri inceleyebilirsiniz.',chips:['Toplu konut','360° ve 3D tur','Daire seçimi']}
 ];
-const M=[
- {name:'Hobi Bahçe Evi',imgs:['hobi-1','hobi-2','hobi-3'],txt:'Estetik, modern mimari ile geniş ve ferah oda tasarımlarının buluştuğu bahçe evi.'},
- {name:'Dağ Evi',imgs:['dag-1','dag-2','dag-3'],txt:'Şehrin kalabalığından uzakta, doğanın bir parçası olarak tasarlanmış dağ evi.'},
- {name:'Göl Evi',imgs:['gol-1','gol-2','gol-3'],txt:'Manzaralı, pratik mimarisiyle huzur veren göl kenarı evi.'}
-];
 const gal=(imgs,alt)=>`<div class="gw"><div class="gal" tabindex="0" aria-label="${alt} görselleri">${imgs.map((s,i)=>`<img src="img/p/${s}.jpg" alt="${alt}, görsel ${i+1}" loading="lazy">`).join('')}</div><div class="gnav"><button type="button" data-d="-1" aria-label="Önceki görsel">‹</button><button type="button" data-d="1" aria-label="Sonraki görsel">›</button></div></div>`;
 document.getElementById('plist').innerHTML=P.map(p=>`<article class="proj rv" id="${p.id}">${gal(p.imgs,p.name)}<div><div class="loc">${p.loc}</div><h3>${p.name}</h3><p>${p.txt}</p><ul class="chips">${p.chips.map(c=>`<li>${c}</li>`).join('')}</ul><a class="plink" href="${p.url}" target="_blank" rel="noopener">Projeyi keşfet ↗</a></div></article>`).join('');
-document.getElementById('more').innerHTML=M.map(p=>`<article class="mini rv">${gal(p.imgs,p.name)}<h3>${p.name}</h3><p>${p.txt}</p></article>`).join('');
 document.querySelectorAll('.gnav button').forEach(b=>b.addEventListener('click',()=>{const g=b.closest('.gw').querySelector('.gal');const w=g.clientWidth;const n=Math.round(g.scrollLeft/w)+(+b.dataset.d);const max=g.children.length-1;g.scrollTo({left:((n<0?max:n>max?0:n))*w,behavior:'smooth'})}));
 document.querySelectorAll('.gal').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.parentElement.querySelector(`[data-d="${e.key==='ArrowRight'?1:-1}"]`).click()}}));
 
