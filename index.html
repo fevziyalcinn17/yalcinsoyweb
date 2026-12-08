@@ -277,6 +277,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .wm{background:#0d0c0b;overflow:hidden;padding:clamp(40px,6vw,80px) 0 0;text-align:center}
 .wm div{font-family:Archivo;font-weight:800;font-stretch:125%;font-size:clamp(40px,12.6vw,210px);line-height:.78;letter-spacing:.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(236,227,211,.25);background:linear-gradient(90deg,var(--corten),#ffd9b0) 0 0/var(--f,0%) 100% no-repeat;-webkit-background-clip:text;background-clip:text;transform:translateY(calc((1 - var(--k,0))*40%))}
 
+/* roman arch build */
+#roma{position:relative;height:460vh;background:#0f1d2b}
+.rm{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0f1d2b;transition:background 1.6s}
+.rm::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2b2340 0%,#b55a33 55%,#e9a25d 78%,#f2c98a 100%);opacity:0;transition:opacity 1.6s}
+.rm.real::before{opacity:1}
+.rm-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(150,200,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(150,200,255,.08) 1px,transparent 1px),linear-gradient(rgba(150,200,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,200,255,.035) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;transition:opacity 1.6s}
+.rm.real .rm-grid{opacity:0}
+.rm-sun{position:absolute;left:50%;top:56%;width:min(380px,60vw);aspect-ratio:1;margin-left:calc(min(380px,60vw)/-2);border-radius:50%;background:radial-gradient(circle,#ffe3b0,#f3a75c 60%,transparent 70%);opacity:0;transform:translateY(40px);transition:opacity 1.8s .2s,transform 2.4s .2s}
+.rm.real .rm-sun{opacity:.85;transform:none}
+.rm svg{position:absolute;left:50%;bottom:calc(clamp(22px,5vh,50px) + 10px);width:min(1080px,92vw,112vh);transform:translateX(-50%);overflow:visible}
+.rm .cl{fill:none;stroke:#9cc7f0;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:var(--o,1);transition:opacity 1s}
+.rm .cl.dash{stroke-dasharray:none;opacity:.7}
+.rm.real .cl{opacity:0}
+.rm .st{fill:rgba(156,199,240,.07);stroke:#cfe6ff;stroke-width:1.3;stroke-linejoin:round;transition:fill 1.4s,stroke 1.4s}
+.rm.real .st{fill:#cfa979;stroke:#7d5c38}
+.rm.real .st:nth-child(3n){fill:#c49c6b}.rm.real .st:nth-child(4n+1){fill:#d8b688}
+.rm .ks{transition:fill 1.4s,stroke 1.4s,filter .6s}
+.rm .ks.glow{filter:drop-shadow(0 0 14px #ffd9b0);stroke:#fff}
+.rm .wd{fill:none;stroke:#c98a4b;stroke-width:3;stroke-linecap:round}
+.rm .ground{stroke:#cfe6ff;stroke-width:1.6;transition:stroke 1.4s}
+.rm.real .ground{stroke:#3a2a1c;stroke-width:3}
+.rm .lbl{fill:#ffd9b0;font:600 14px Inter,sans-serif;letter-spacing:.06em;opacity:0;transition:opacity .5s}
+.rm .lbl.on{opacity:1}
+.rm-txt{position:absolute;z-index:3;left:max(5vw,18px);top:clamp(88px,13vh,130px);max-width:560px}
+.rm-txt .eyebrow{color:#9cc7f0;transition:color 1s}
+.rm.real .rm-txt .eyebrow{color:#ffe3b0}
+.rm-txt h2{font-size:clamp(32px,4.6vw,60px);text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.rm-cap{position:relative;margin-top:16px;min-height:3.4em;font-size:clamp(15px,1.3vw,18px);color:#e4eef9;max-width:46ch}
+.rm-cap span{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.rm-cap span.on{opacity:1;transform:none}
+.rm-st{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:clamp(22px,5vh,50px);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:calc(100% - 36px)}
+.rm-st span{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid rgba(156,199,240,.35);color:#9cc7f0;background:rgba(15,29,43,.5);transition:.4s}
+.rm-st span.done{color:#cfe6ff;border-color:rgba(207,230,255,.6)}
+.rm-st span.on{background:#9cc7f0;color:#0f1d2b;border-color:#9cc7f0}
+.rm.real .rm-st span{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(40,20,10,.3)}
+.rm.real .rm-st span.on{background:var(--corten);border-color:var(--corten)}
+@media(max-width:700px){.rm svg{width:150vw;bottom:118px}.rm-st{left:18px;transform:none;justify-content:flex-start;width:calc(100% - 92px)}.rm-st span{font-size:11.5px;padding:6px 10px}}
+
 /* process */
 #surec{background:var(--bg)}
 .steps{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
@@ -320,7 +358,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .card.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .diff.rv{transition:opacity 1s,transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s}
 .diff.rv.in:hover{transform:translateY(-6px)}
-@media(prefers-reduced-motion:reduce){.mani .w{opacity:1}#cizim{height:auto}.bp{position:relative}.bp-photo{clip-path:none}.wm div{transform:none}html{scroll-behavior:auto}.grain,.marq .tr,.fab .wa::after{animation:none}.rv,.gw,.about .pic,.about .pic img,.sw>span,.brand .ch{opacity:1;transform:none;transition:none;clip-path:none;filter:none}#pre{display:none}.cur,.dot{display:none}}
+@media(prefers-reduced-motion:reduce){#roma{height:auto}.rm{position:relative}.mani .w{opacity:1}#cizim{height:auto}.bp{position:relative}.bp-photo{clip-path:none}.wm div{transform:none}html{scroll-behavior:auto}.grain,.marq .tr,.fab .wa::after{animation:none}.rv,.gw,.about .pic,.about .pic img,.sw>span,.brand .ch{opacity:1;transform:none;transition:none;clip-path:none;filter:none}#pre{display:none}.cur,.dot{display:none}}
 </style>
 </head>
 <body>
@@ -501,6 +539,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="hd"><i>‹›</i></div>
       <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
     </div>
+  </div>
+</section>
+
+<section id="roma" aria-label="Roma kemeri: çizimden inşaata">
+  <div class="rm" id="rm">
+    <div class="rm-grid"></div><div class="rm-sun"></div>
+    <svg viewBox="0 0 1200 600" id="rmsvg" aria-hidden="true"></svg>
+    <div class="rm-txt">
+      <span class="eyebrow">Roma'dan bugüne</span>
+      <h2>Kemer, bir çizgiyle başlar</h2>
+      <p class="rm-cap" id="rmcap">
+        <span class="on">Her şey pergel ve cetvelle başlar: kemerin merkezi, yarıçapı ve ayakları kâğıda çizilir.</span>
+        <span>Önce ayaklar yükselir, ardından ahşap kalıp kurulur. Taşlar yerine oturana kadar kemeri bu kalıp taşır.</span>
+        <span>Kemer taşları iki yandan, simetrik olarak tek tek yerleştirilir.</span>
+        <span>En son tepeye kilit taşı oturur. Kemer artık kendi kendini taşır.</span>
+        <span>Kalıp sökülür, kemer ayakta kalır. Roma'nın kemerleri bu sabırla yüzyıllardır ayakta. Biz de her yapıya aynı özenle, çizgiden başlıyoruz.</span>
+      </p>
+    </div>
+    <div class="rm-st" id="rmst"><span class="on">Çizim</span><span>Kalıp</span><span>Kemer taşları</span><span>Kilit taşı</span><span>Ayakta</span></div>
   </div>
 </section>
 
@@ -708,6 +765,79 @@ const frame3=()=>{
 let t3=false;
 addEventListener('scroll',()=>{if(!t3){t3=true;requestAnimationFrame(()=>{t3=false;frame3()})}},{passive:true});
 addEventListener('resize',frame3);frame3();
+
+/* ---------- roman arch: drawing -> construction ---------- */
+{
+const svg=document.getElementById('rmsvg'),rm=document.getElementById('rm'),roma=document.getElementById('roma');
+const NS='http://www.w3.org/2000/svg',G=520,SPR=330,r=108,R=148,CX=[300,600,900],N=11;
+const el=(t,a,parent=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e};
+const pt=(cx,rad,a)=>[cx+rad*Math.cos(a),SPR-rad*Math.sin(a)];
+/* construction lines */
+const cls=[];
+const cl=(d,dash)=>{const e=el('path',{d,class:'cl'+(dash?' dash':''),pathLength:1});cls.push(e);return e};
+cl(`M40 ${G}H1160`);cl(`M60 ${SPR}H1140`);
+CX.forEach(cx=>{cl(`M${cx-r} ${SPR}A${r} ${r} 0 0 1 ${cx+r} ${SPR}`);cl(`M${cx-R} ${SPR}A${R} ${R} 0 0 1 ${cx+R} ${SPR}`);cl(`M${cx} ${SPR+14}V${SPR-R-30}`);cl(`M${cx} ${SPR}L${pt(cx,R,Math.PI*.75).join(' ')}`)});
+cl(`M110 ${SPR-R-28}H1090`);cl(`M110 ${SPR-R-62}H1090`);
+const ground=el('path',{d:`M20 ${G}H1180`,class:'ground'});
+/* stones */
+const stones=[];
+const add=(d,start,dur,cls='st',from=-260)=>{const e=el('path',{d,class:cls});stones.push({e,start,dur,from});return e};
+/* piers: 4 piers x 5 courses x 2 blocks */
+const PX=[110,410,710,1010],PW=80,CH=(G-SPR)/5;
+for(let c=0;c<5;c++)PX.forEach((x,k)=>{for(let b=0;b<2;b++){const off=c%2?20:0;const xs=[x,x+PW/2+(c%2?-10:0),x+PW];const x0=xs[b],x1=xs[b+1];const y1=G-c*CH,y0=y1-CH;
+ add(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`,.20+(c*4+k)*.0055,.05)}});
+/* centering (formwork) */
+const wood=el('g',{});
+CX.forEach(cx=>{const g=el('g',{class:'wd'},wood);el('path',{d:`M${cx-r+4} ${SPR}A${r-4} ${r-4} 0 0 1 ${cx+r-4} ${SPR}`},g);el('path',{d:`M${cx-r+4} ${SPR}H${cx+r-4}`},g);
+ for(let i=1;i<6;i++){const a=Math.PI*i/6;const [x,y]=pt(cx,r-4,a);el('path',{d:`M${cx} ${SPR}L${x} ${y}`},g)}el('path',{d:`M${cx-r+12} ${SPR}V${G}M${cx+r-12} ${SPR}V${G}M${cx-r+12} ${G-40}L${cx+r-12} ${SPR+10}`},g)});
+/* voussoirs: outer first, symmetric pairs, keystone last */
+const ks=[];
+CX.forEach((cx,ai)=>{for(let j=0;j<(N-1)/2;j++){[j,N-1-j].forEach((i,side)=>{const a0=Math.PI*(1-i/N),a1=Math.PI*(1-(i+1)/N);
+  const [x0,y0]=pt(cx,r,a0),[x1,y1]=pt(cx,R,a0),[x2,y2]=pt(cx,R,a1),[x3,y3]=pt(cx,r,a1);
+  add(`M${x0} ${y0}L${x1} ${y1}A${R} ${R} 0 0 0 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 0 1 ${x0} ${y0}Z`,.38+j*.052+ai*.012+side*.006,.05)})}
+ const i=(N-1)/2,a0=Math.PI*(1-i/N),a1=Math.PI*(1-(i+1)/N);
+ const [x0,y0]=pt(cx,r-4,a0),[x1,y1]=pt(cx,R+16,a0-.02),[x2,y2]=pt(cx,R+16,a1+.02),[x3,y3]=pt(cx,r-4,a1);
+ ks.push(add(`M${x0} ${y0}L${x1} ${y1}L${x2} ${y2}L${x3} ${y3}Z`,.66+ai*.014,.05,'st ks',-340))});
+/* spandrel + deck courses */
+const TOP=SPR-R-28;
+for(let c=0;c<3;c++){const y0=SPR-R+10-c*0, y=TOP+(2-c)*0;}
+for(let k=0;k<4;k++){const x0=k===0?110:CX[k-1]+r+ (k===0?0:0), x1=k===3?1090:CX[k]-r; }
+/* spandrel walls between arch extrados up to TOP */
+[[110,CX[0]],[CX[0],CX[1]],[CX[1],CX[2]],[CX[2],1090]].forEach(([a,b],k)=>{
+ const left=k===0?null:a,right=k===3?null:b;let d;
+ if(left===null){const [ex,ey]=pt(right,R,Math.PI);d=`M110 ${SPR}L${ex} ${ey}A${R} ${R} 0 0 1 ${right} ${SPR-R}V${TOP}H110Z`}
+ else if(right===null){const [ex,ey]=pt(left,R,0);d=`M${left} ${SPR-R}A${R} ${R} 0 0 1 ${ex} ${ey}L1090 ${SPR}V${TOP}H${left}Z`}
+ else{const [ex,ey]=pt(left,R,0),[fx,fy]=pt(right,R,Math.PI);d=`M${left} ${SPR-R}A${R} ${R} 0 0 1 ${ex} ${ey}L${fx} ${fy}A${R} ${R} 0 0 1 ${right} ${SPR-R}V${TOP}H${left}Z`}
+ add(d,.74+k*.012,.05)});
+/* deck blocks */
+const DB=14;for(let b=0;b<DB;b++){const x0=110+b*(980/DB),x1=x0+980/DB;add(`M${x0} ${TOP-34}H${x1}V${TOP}H${x0}Z`,.79+b*.004,.04)}
+add(`M98 ${TOP-48}H1102V${TOP-34}H98Z`,.85,.04);
+/* labels */
+const lk=el('text',{x:CX[1],y:SPR-R-100,'text-anchor':'middle',class:'lbl'});lk.textContent='KİLİT TAŞI';
+const lkl=el('path',{d:`M${CX[1]} ${SPR-R-92}V${SPR-R-48}`,class:'lbl',stroke:'#ffd9b0','stroke-width':1.2});
+const caps=[...document.querySelectorAll('#rmcap span')],chips=[...document.querySelectorAll('#rmst span')];
+const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=t=>1-Math.pow(1-t,3);
+let lastPh=-1;
+const frameR=()=>{
+ const vh=innerHeight,rr=roma.getBoundingClientRect(),p=reduce?1:C(-rr.top/(rr.height-vh));
+ /* drawing */
+ cls.forEach((c,i)=>c.style.setProperty('--o',1-C((p-i*.008)/.14)));
+ /* stones fall into place */
+ stones.forEach(s=>{const t=C((p-s.start)/s.dur);s.e.style.opacity=t>0?Math.min(1,t*3):0;s.e.style.transform=`translateY(${(1-ez(t))*s.from}px)`});
+ /* formwork in, then out */
+ const wi=C((p-.30)/.06),wo=C((p-.88)/.06);
+ wood.style.opacity=wi*(1-wo);wood.style.transform=`translateY(${(1-ez(wi))*60+ez(wo)*90}px)`;
+ /* keystone glow + label */
+ const kOn=p>.66&&p<.86;ks.forEach(k=>k.classList.toggle('glow',kOn));lk.classList.toggle('on',kOn);lkl.classList.toggle('on',kOn);
+ rm.classList.toggle('real',p>.93);
+ const ph=p<.28?0:p<.38?1:p<.66?2:p<.88?3:4;
+ if(ph!==lastPh){lastPh=ph;caps.forEach((c,i)=>c.classList.toggle('on',i===ph));chips.forEach((c,i)=>{c.classList.toggle('on',i===ph);c.classList.toggle('done',i<ph)})}
+};
+let tr=false;
+addEventListener('scroll',()=>{if(!tr){tr=true;requestAnimationFrame(()=>{tr=false;frameR()})}},{passive:true});
+addEventListener('resize',frameR);frameR();
+}
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
