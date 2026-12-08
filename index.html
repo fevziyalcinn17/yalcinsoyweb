@@ -7,11 +7,18 @@
 <meta name="description" content="Yalçınsoy İnşaat Mühendislik Mimarlık: konut, endüstriyel yapı ve fabrika, altyapı ve ulaştırma, hafriyat ve restorasyon. Çanakkale.">
 <meta property="og:title" content="Yalçınsoy İnşaat">
 <meta property="og:description" content="Konut, endüstriyel yapılar, altyapı ve ulaştırma, hafriyat ve restorasyon.">
-<meta property="og:image" content="img/s/sA.jpg">
+<meta property="og:image" content="https://www.yalcinsoy.com/img/s/sA.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.yalcinsoy.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.yalcinsoy.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312110f'/%3E%3Cpath d='M16 14l16 22 16-22M32 36v16' stroke='%23c8662f' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Yalçınsoy İnşaat Mühendislik Mimarlık","url":"https://www.yalcinsoy.com/","image":"https://www.yalcinsoy.com/img/s/sA.jpg","telephone":"+905357167901","email":"info@yalcinsoy.com","address":{"@type":"PostalAddress","streetAddress":"Ümmühan Mah. Soğuksu Mevkii, Yeni Assos Yolu 1,3 km","postalCode":"17860","addressLocality":"Ayvacık","addressRegion":"Çanakkale","addressCountry":"TR"},"areaServed":"Çanakkale","sameAs":["https://www.instagram.com/yalcinsoyinsaat","https://www.facebook.com/yalcinsoyinsaat"]}</script>
 <meta name="theme-color" content="#12110f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE  calm, confident, crafted: a builder who respects old stone
    IDEA   a site walk: the visitor is led from the ruined shell, through the portal, into each space
@@ -55,7 +62,7 @@ p{margin:0 0 1em}
 .sub a:hover{color:#ffd9b0}
 .sub small{display:block;font-size:12px;color:var(--mute)}
 .burger{display:none;margin-left:auto;background:none;border:0;color:var(--stone);width:44px;height:44px;font-size:22px}
-@media(max-width:900px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}
+@media(max-width:1100px){.nav ul{display:none}.burger{display:block}.nav .btn{display:none}
  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:20px max(5vw,18px) 28px;gap:18px;border-bottom:1px solid var(--line)}
  .nav.open ul a{font-size:20px}
  .nav.open ul.sub{display:flex;flex-direction:column;border:0;background:none;position:static;opacity:1;visibility:visible;transform:none;padding:8px 0 0 14px;min-width:0;gap:4px}.nav.open .sub::before{display:none}.nav.open .sub a{font-size:17px;padding:6px 0}.dd>a span{display:none}}
@@ -173,19 +180,165 @@ textarea{min-height:120px;resize:vertical}
 footer{background:#0d0c0b;border-top:1px solid var(--line);padding:28px 0;font-size:13.5px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 
+/* eyebrow + shared */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--corten);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .sw>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms)}
+.js .split.in .sw>span{transform:none}
+.sw>span{display:inline-block}
+
+/* preloader */
+#pre{animation:prehide .4s 5s forwards;position:fixed;inset:0;z-index:200;background:#0d0c0b;display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.76,0,.24,1);clip-path:inset(0 0 0 0)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+#pre .pl{font-family:Archivo;font-weight:800;font-stretch:125%;font-size:clamp(30px,7vw,84px);letter-spacing:.06em;display:flex;overflow:hidden}
+#pre .pl span{display:inline-block;transform:translateY(110%);animation:plup .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*60ms)}
+#pre .pb{position:absolute;left:50%;bottom:18%;width:min(260px,60vw);height:1px;background:var(--line);transform:translateX(-50%);overflow:hidden}
+#pre .pb i{position:absolute;inset:0;background:var(--corten);transform-origin:left;transform:scaleX(0);animation:plbar 1.3s cubic-bezier(.65,0,.35,1) forwards .2s}
+#pre small{position:absolute;bottom:calc(18% + 16px);left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.32em;color:var(--mute);white-space:nowrap}
+@keyframes plup{to{transform:none}}
+@keyframes prehide{to{opacity:0;visibility:hidden}}
+@keyframes plbar{to{transform:scaleX(1)}}
+.js .brand .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(6deg);filter:blur(8px);transition:opacity .9s,transform 1.1s cubic-bezier(.16,1,.3,1),filter .9s;transition-delay:calc(var(--i)*70ms + .15s)}
+.ready .brand .ch{opacity:1;transform:none;filter:none}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(236,227,211,.6);border-radius:50%;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s,opacity .3s;mix-blend-mode:difference;opacity:0}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(236,227,211,.9);border-color:transparent}
+.dot{position:fixed;left:0;top:0;z-index:151;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--corten);pointer-events:none;opacity:0}
+@media(pointer:coarse){.cur,.dot{display:none}}
+
+/* marquee */
+.marq{background:var(--corten);color:#1a0d05;overflow:hidden;padding:18px 0;border-block:1px solid rgba(0,0,0,.2)}
+.marq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:Archivo;font-weight:700;font-stretch:118%;font-size:clamp(20px,2.4vw,30px);white-space:nowrap;padding-right:28px;display:inline-flex;align-items:center;gap:28px}
+.marq span::after{content:"✦";font-size:.6em;opacity:.7}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* difference */
+#fark{background:var(--bg);position:relative;overflow:hidden}
+#fark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 70% 30%,#000,transparent);opacity:.5}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:56px 0 70px}
+.stat{padding:30px 22px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:Archivo;font-weight:700;font-stretch:118%;font-size:clamp(44px,5.4vw,76px);line-height:1;color:var(--stone)}
+.stat b em{font-style:normal;color:var(--corten);font-size:.55em;margin-left:4px}
+.stat>span{display:block;margin-top:10px;font-size:14.5px;color:var(--mute);max-width:24ch}
+.diffs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.diff{position:relative;padding:30px 26px 28px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,rgba(236,227,211,.035),rgba(236,227,211,0));overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.diff::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(200,102,47,.2),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.diff:hover{border-color:rgba(200,102,47,.55);transform:translateY(-4px)}
+.diff:hover::before{opacity:1}
+.diff .n{display:block;font-family:Archivo;font-size:13px;font-weight:600;color:var(--corten);letter-spacing:.1em}
+.diff svg{display:block;width:44px;height:44px;margin:18px 0 18px;color:var(--stone)}
+.diff svg *{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .2s}
+.diff.in svg *{stroke-dashoffset:0}
+.diff h3{font-size:21px;margin-bottom:10px}
+.diff p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:960px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.diffs{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.diffs{grid-template-columns:1fr}.stat{padding:22px 14px 20px}}
+
+/* technical */
+#teknik{background:var(--bg2);position:relative}
+.tech{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.stack{position:relative;height:clamp(420px,52vw,600px);perspective:1800px}
+.iso{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-40deg)}
+.ly{--t:18px;position:absolute;width:clamp(200px,22vw,290px);height:clamp(200px,22vw,290px);transform-style:preserve-3d;cursor:pointer;transform:translate(-50%,-50%) translateZ(var(--z,0px));transition:transform .2s linear,filter .4s}
+.ly .f{position:absolute;inset:0;background:var(--tex);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:filter .4s}
+.ly .e1,.ly .e2{position:absolute;background:var(--edge)}
+.ly .e1{left:0;right:0;top:100%;height:var(--t);transform-origin:top;transform:rotateX(-90deg)}
+.ly .e2{top:0;bottom:0;left:100%;width:var(--t);transform-origin:left;transform:rotateY(90deg);filter:brightness(.75)}
+.stack.has .ly:not(.on) .f{filter:saturate(.35) brightness(.55)}
+.ly.on .f{box-shadow:inset 0 0 0 2px #ffd9b0,0 0 60px rgba(255,190,120,.35)}
+.ly1{--tex:repeating-linear-gradient(0deg,transparent 0 46px,rgba(0,0,0,.35) 46px 48px),repeating-linear-gradient(90deg,#b8aa92 0 62px,#a79880 62px 64px,#c4b69d 64px 118px,rgba(0,0,0,.3) 118px 120px);--edge:#8d806b}
+.ly2{--tex:repeating-linear-gradient(45deg,#2b2d31 0 6px,#25272a 6px 12px);--edge:#1b1c1f}
+.ly3{--tex:repeating-linear-gradient(80deg,#c9b35a 0 2px,#b59f48 2px 5px,#d4bf67 5px 7px),#c4ae55;--edge:#9a8738}
+.ly4{--tex:linear-gradient(90deg,transparent 0 18%,#6c737b 18% 22%,transparent 22% 78%,#6c737b 78% 82%,transparent 82%),linear-gradient(#545b62,#3e444a);--edge:#30353a}
+.ly5{--tex:linear-gradient(135deg,#efebe4,#d9d3c8);--edge:#bdb6aa}
+.legend{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:2px;counter-reset:l}
+.legend li{counter-increment:l}
+.legend button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:baseline;padding:14px 14px;border-radius:8px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.legend button::before{content:"0" counter(l);font-family:Archivo;font-weight:600;font-size:13px;color:var(--mute)}
+.legend button b{font-family:Archivo;font-stretch:108%;font-size:17px;font-weight:600}
+.legend button i{font-style:normal;font-size:12.5px;color:var(--mute)}
+.legend button small{grid-column:2/4;font-size:14px;color:var(--mute);display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.legend button small>span{overflow:hidden}
+.legend button.on{background:rgba(236,227,211,.05);border-color:var(--line)}
+.legend button.on::before{color:var(--corten)}
+.legend button.on small{grid-template-rows:1fr}
+.legend button.on i{color:#ffd9b0}
+.dim{position:absolute;left:6%;bottom:6%;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.dim b{display:block;font-family:Archivo;font-size:30px;color:var(--stone);font-stretch:118%;letter-spacing:0}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(64px,8vw,110px)}
+.sy{border-top:2px solid var(--corten);padding-top:22px}
+.sy h3{margin-bottom:6px}
+.sy>p{font-size:15px;color:var(--mute)}
+.sy dl{margin:16px 0 0;display:grid;gap:0}
+.sy dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sy dt{color:var(--mute)}
+.sy dd{margin:0;text-align:right;font-weight:500}
+.norms{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.norms span{font-size:13px;padding:9px 14px;border:1px solid var(--line);border-radius:6px;color:var(--stone);background:rgba(18,17,15,.5)}
+.norms span b{color:var(--corten);font-weight:600;margin-right:6px}
+@media(max-width:900px){.tech{grid-template-columns:1fr}.sys{grid-template-columns:1fr}.stack{height:460px;margin-bottom:10px}.dim{bottom:0;left:0}.iso{top:44%}}
+
+/* process */
+#surec{background:var(--bg)}
+.steps{position:relative;list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.steps::before,.steps::after{content:"";position:absolute;left:0;right:0;top:23px;height:2px;background:var(--line)}
+.steps::after{background:linear-gradient(90deg,var(--corten),#ffd9b0);transform-origin:left;transform:scaleX(var(--pp,0));box-shadow:0 0 18px rgba(200,102,47,.6)}
+.step{position:relative;z-index:1}
+.step .c{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-family:Archivo;font-weight:700;font-size:15px;color:var(--mute);transition:.5s}
+.step.on .c{border-color:var(--corten);background:var(--corten);color:#fff;box-shadow:0 0 0 8px rgba(200,102,47,.15)}
+.step h3{font-size:19px;margin:22px 0 8px}
+.step p{font-size:14.5px;color:var(--mute);margin:0}
+.step .d{display:inline-block;margin-top:12px;font-size:12px;color:#ffd9b0;border:1px solid rgba(255,217,176,.3);padding:3px 10px;border-radius:999px}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:34px;padding-left:66px}.steps::before,.steps::after{left:23px;right:auto;top:0;bottom:0;width:2px;height:auto}.steps::after{transform-origin:top;transform:scaleY(var(--pp,0))}.step .c{position:absolute;left:-66px;top:-4px}.step h3{margin-top:6px}}
+
+/* projects: image reveal */
+.gw{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1) .1s}
+.rv.in .gw{clip-path:inset(0 0 0 0)}
+.about .pic{clip-path:inset(12% 12% 12% 12% round 6px);transition:clip-path 1.6s cubic-bezier(.76,0,.24,1)}
+.about .pic.in{clip-path:inset(0 0 0 0 round 6px)}
+.about .pic img{transform:scale(1.25);transition:transform 2s cubic-bezier(.2,.7,.2,1)}
+.about .pic.in img{transform:scale(1.02)}
+.card{transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.card .in::before{content:"→";position:absolute;right:24px;top:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(18,17,15,.5);backdrop-filter:blur(6px);border:1px solid rgba(236,227,211,.25);transform:scale(.6) rotate(-45deg);opacity:0;transition:.45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .in::before{transform:none;opacity:1;background:var(--corten)}
+
+/* floating */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;transform:translateY(20px);pointer-events:none;transition:.5s}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab a,.fab button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s}
+.fab a:hover,.fab button:hover{transform:scale(1.08)}
+.fab .wa{background:#25d366;position:relative}
+.fab .wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.fab .wa svg{width:28px;height:28px;fill:#fff}
+.fab .top{background:rgba(26,25,22,.9);position:relative;backdrop-filter:blur(8px)}
+.fab .top svg.r{position:absolute;inset:0;transform:rotate(-90deg)}
+.fab .top svg.r circle{fill:none;stroke:var(--corten);stroke-width:2.5;stroke-dasharray:157;stroke-dashoffset:var(--so,157)}
+@media(max-width:600px){.fab{right:12px;bottom:12px}.fab a,.fab button{width:46px;height:46px}.fab .wa svg{width:24px;height:24px}}
+
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{animation:none}.rv{opacity:1;transform:none;transition:none}}
+.card.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.diff.rv{transition:opacity 1s,transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.diff.rv.in:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.marq .tr,.fab .wa::after{animation:none}.rv,.gw,.about .pic,.about .pic img,.sw>span,.brand .ch{opacity:1;transform:none;transition:none;clip-path:none;filter:none}#pre{display:none}.cur,.dot{display:none}}
 </style>
 </head>
 <body>
+<div id="pre" aria-hidden="true"><div class="pl"><span style="--i:0">Y</span><span style="--i:1">A</span><span style="--i:2">L</span><span style="--i:3">Ç</span><span style="--i:4">I</span><span style="--i:5">N</span><span style="--i:6">S</span><span style="--i:7">O</span><span style="--i:8">Y</span></div><small>İNŞAAT · MÜHENDİSLİK · MİMARLIK</small><div class="pb"><i></i></div></div>
+<div class="cur" id="cur"></div><div class="dot" id="dot"></div>
 
 <nav class="nav" id="nav">
   <a class="logo" href="#hikaye">YALÇINSOY<small>İNŞAAT · MÜHENDİSLİK · MİMARLIK</small></a>
   <ul id="menu">
-    <li><a href="#hikaye">Hikâye</a></li>
-    <li><a href="#hakkimizda">Hakkımızda</a></li>
-    <li><a href="#faaliyet">Faaliyet alanları</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+    <li><a href="#faaliyet">Hizmetler</a></li>
+    <li><a href="#fark">Farkımız</a></li>
+    <li><a href="#teknik">Teknik</a></li>
     <li class="dd"><a href="#projeler" aria-haspopup="true">Projeler <span aria-hidden="true">▾</span></a>
       <ul class="sub">
         <li><a href="https://duzagac.yalcinsoy.com">DüzAğaç House<small>Demirciköy, Ayvacık</small></a></li>
@@ -194,6 +347,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <li><a href="#projeler">Tüm projeler →</a></li>
       </ul>
     </li>
+    <li><a href="#surec">Süreç</a></li>
     <li><a href="#iletisim">İletişim</a></li>
   </ul>
   <a class="btn" href="#iletisim">Fiyat teklifi al</a>
@@ -215,7 +369,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="shade"></div><div class="grain"></div>
 
     <div class="hero-t" id="heroT">
-      <h1 class="brand">YALÇINSOY</h1>
+      <h1 class="brand" aria-label="YALÇINSOY"><span class="ch" style="--i:0" aria-hidden="true">Y</span><span class="ch" style="--i:1" aria-hidden="true">A</span><span class="ch" style="--i:2" aria-hidden="true">L</span><span class="ch" style="--i:3" aria-hidden="true">Ç</span><span class="ch" style="--i:4" aria-hidden="true">I</span><span class="ch" style="--i:5" aria-hidden="true">N</span><span class="ch" style="--i:6" aria-hidden="true">S</span><span class="ch" style="--i:7" aria-hidden="true">O</span><span class="ch" style="--i:8" aria-hidden="true">Y</span></h1>
       <p>Taşın hafızasını koruyor, yarının yapılarını kuruyoruz. Konuttan fabrikaya, yoldan restorasyona.</p>
       <div class="cue"><i></i>Kaydırın, yapının içine girelim</div>
     </div>
@@ -233,6 +387,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="bar" id="bar"></div>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="tr"><span>Konut inşaatı</span><span>Endüstriyel yapılar</span><span>Altyapı ve ulaştırma</span><span>Hafriyat</span><span>Restorasyon</span><span>Çelik yapı</span><span>Tasarım + uygulama</span><span>Anahtar teslim</span><span>Konut inşaatı</span><span>Endüstriyel yapılar</span><span>Altyapı ve ulaştırma</span><span>Hafriyat</span><span>Restorasyon</span><span>Çelik yapı</span><span>Tasarım + uygulama</span><span>Anahtar teslim</span></div></div>
 
 <section class="band" id="hakkimizda">
   <div class="wrap about">
@@ -261,6 +417,84 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <a class="card rv" href="#iletisim"><img src="img/h/h4.jpg" alt="" loading="lazy"><div class="in"><h3>Hafriyat</h3><p>Kazı, dolgu, tesviye ve döküm sahası taşıma. İş makinesi parkımızla her ölçekte toprak işleri.</p></div></a>
       <a class="card rv" href="#iletisim"><img src="img/h/h5.jpg" alt="" loading="lazy"><div class="in"><h3>Restorasyon</h3><p>Tarihi taş yapıların rölöve, restitüsyon ve uygulaması. Yapının hafızasını koruyarak yeni bir hayat.</p></div></a>
     </div>
+  </div>
+</section>
+
+
+<section class="band" id="fark">
+  <div class="wrap">
+    <div class="shead"><div><span class="eyebrow rv">Neden Yalçınsoy</span><h2 class="split">Müteahhit değil, yapının tek sorumlusu</h2></div><p class="mute rv">Çizimden şantiyeye, makineden ustaya her halka bizde. Projenizi farklı firmalar arasında paylaştırmıyor, tek bir imzayla baştan sona yönetiyoruz.</p></div>
+    <div class="stats rv">
+      <div class="stat"><b><span data-to="5">0</span></b><span>Ana faaliyet alanı, tek çatı altında</span></div>
+      <div class="stat"><b><span data-to="100">0</span><em>%</em></b><span>Kendi bünyesinde tasarım ve uygulama</span></div>
+      <div class="stat"><b><span data-to="50">0</span><em>cm</em></b><span>Çelik konutlarda yalıtımlı dış duvar kalınlığı</span></div>
+      <div class="stat"><b><span data-to="360">0</span><em>°</em></b><span>Daha inşaat başlamadan sanal tur ve 3D model</span></div>
+    </div>
+    <div class="diffs">
+      <article class="diff rv"><span class="n">01</span><svg viewBox="0 0 48 48"><path d="M6 40h36M10 40V18l14-10 14 10v22"/><path d="M19 40V28h10v12"/><path d="M4 20 24 6l20 14"/></svg><h3>Tasarım ve inşaat aynı masada</h3><p>Mühendis, mimar ve şantiye şefi projeyi birlikte çizer. Sahada "projede böyle değildi" tartışması yaşanmaz.</p></article>
+      <article class="diff rv"><span class="n">02</span><svg viewBox="0 0 48 48"><path d="M6 36h22l4-8h10v8h-4"/><circle cx="12" cy="38" r="4"/><circle cx="36" cy="38" r="4"/><path d="M14 28 26 10l8 4"/><path d="M26 10l-6 4"/></svg><h3>Kendi makine parkımız</h3><p>Hafriyattan altyapıya kendi iş makinelerimizle çalışıyoruz. Taşeron bekleyerek takvim kaybetmiyoruz.</p></article>
+      <article class="diff rv"><span class="n">03</span><svg viewBox="0 0 48 48"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><h3>Önce dijitalde inşa ediyoruz</h3><p>3D model, gündüz-gece görselleri ve 360° turla yapınızı temel atılmadan önce gezersiniz. Kararlar kâğıt üzerinde değil, ekranda verilir.</p></article>
+      <article class="diff rv"><span class="n">04</span><svg viewBox="0 0 48 48"><path d="M8 40V20M16 40V12M24 40V24M32 40V8M40 40V16"/><path d="M4 40h40"/></svg><h3>Deprem bölgesine göre hesap</h3><p>Çanakkale yüksek deprem tehlikesi taşıyan bir bölge. Taşıyıcı sistemi zemin etüdüne ve güncel deprem yönetmeliğine göre kurguluyoruz.</p></article>
+      <article class="diff rv"><span class="n">05</span><svg viewBox="0 0 48 48"><path d="M24 6c8 8 12 14 12 20a12 12 0 0 1-24 0c0-6 4-12 12-20z"/><path d="M24 44V26l-6-6M24 32l6-6"/></svg><h3>Enerji verimli kabuk</h3><p>Taşyünü yalıtım, ısı köprüsüz detaylar ve yerden ısıtma. Kışın ısınan, yazın serin kalan, faturası düşük yapılar.</p></article>
+      <article class="diff rv"><span class="n">06</span><svg viewBox="0 0 48 48"><path d="M8 40V22a16 16 0 0 1 32 0v18"/><path d="M16 40V24a8 8 0 0 1 16 0v16"/><path d="M4 40h40M8 30h8M32 30h8"/></svg><h3>Taşın dilinden anlıyoruz</h3><p>Tarihi yapı restorasyonundan doğal taş cepheye: rölöve, sağlamlaştırma ve taş işçiliği ekibimizin uzmanlık alanı.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="teknik">
+  <div class="wrap">
+    <div class="tech">
+      <div class="stack" id="stack" aria-hidden="true">
+        <div class="iso" id="iso">
+          <div class="ly ly5" data-l="4"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
+          <div class="ly ly4" data-l="3"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
+          <div class="ly ly3" data-l="2"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
+          <div class="ly ly2" data-l="1"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
+          <div class="ly ly1" data-l="0"><div class="f"></div><div class="e1"></div><div class="e2"></div></div>
+        </div>
+        <div class="dim">TOPLAM DUVAR KESİTİ<b>~50 cm</b></div>
+      </div>
+      <div>
+        <span class="eyebrow rv">Teknik detay</span>
+        <h2 class="split">Bir duvarın içinde neler var?</h2>
+        <p class="mute rv" style="margin-top:18px">Korubaşı Steel House'ta uyguladığımız çelik konut dış duvarını katman katman açtık. Gördüğünüz cephenin arkasında depreme, yangına, neme ve soğuğa karşı çalışan bir sistem var.</p>
+        <ol class="legend" id="legend">
+          <li><button type="button" data-l="0"><b>Doğal taş kaplama</b><i>Dış kabuk</i><small><span>Bölgenin taşıyla kuru taş işçiliği. Yapıyı yağmur ve güneşten korur, köy dokusuyla bütünleşir.</span></small></button></li>
+          <li><button type="button" data-l="1"><b>Su ve rüzgâr bariyeri</b><i>Membran</i><small><span>Nefes alan membran suyu dışarıda tutar, duvarın içindeki nemin dışarı çıkmasına izin verir.</span></small></button></li>
+          <li><button type="button" data-l="2"><b>Taşyünü yalıtım</b><i>A1 · yanmaz</i><small><span>A1 sınıfı yanmaz taşyünü; ısı ve ses yalıtımını aynı katmanda sağlar, yangında alev iletmez.</span></small></button></li>
+          <li><button type="button" data-l="3"><b>Sıcak haddelenmiş çelik taşıyıcı</b><i>Taşıyıcı sistem</i><small><span>Radye temele ankrajlı, sünek çelik iskelet. Deprem enerjisini esneyerek sönümler; hafif olduğu için temele daha az yük bindirir.</span></small></button></li>
+          <li><button type="button" data-l="4"><b>İç kaplama ve buhar dengeleyici</b><i>İç yüzey</i><small><span>Buhar dengeleyici ve iç kaplama levhası. Yoğuşmayı önler, tesisatı duvar içinde düzenli taşır.</span></small></button></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sys">
+      <div class="sy rv"><h3>Çelik yapı</h3><p>Hızlı, hafif ve deprem karşısında sünek.</p><dl><div><dt>Taşıyıcı</dt><dd>Sıcak haddelenmiş profil</dd></div><div><dt>Temel</dt><dd>Radye</dd></div><div><dt>Yangın</dt><dd>A1 taşyünü yalıtım</dd></div><div><dt>Kullanım</dt><dd>Konut, fabrika, depo</dd></div></dl></div>
+      <div class="sy rv"><h3>Betonarme</h3><p>Çok katlı konut ve kamusal yapılar için.</p><dl><div><dt>Taşıyıcı</dt><dd>Perde + çerçeve</dd></div><div><dt>Temel</dt><dd>Zemin etüdüne göre</dd></div><div><dt>Kontrol</dt><dd>Beton numune ve test</dd></div><div><dt>Kullanım</dt><dd>Toplu konut, site</dd></div></dl></div>
+      <div class="sy rv"><h3>Taş ve restorasyon</h3><p>Tarihi dokuya saygılı, geri dönüşebilir müdahale.</p><dl><div><dt>Başlangıç</dt><dd>Rölöve ve belgeleme</dd></div><div><dt>Müdahale</dt><dd>Sağlamlaştırma, enjeksiyon</dd></div><div><dt>Yeni ek</dt><dd>Hafif çelik-cam</dd></div><div><dt>Kullanım</dt><dd>Konut, otel, ofis</dd></div></dl></div>
+    </div>
+
+    <div class="norms rv" aria-label="Uyduğumuz yönetmelik ve standartlar">
+      <span><b>TBDY 2018</b>Türkiye Bina Deprem Yönetmeliği</span>
+      <span><b>TS 500</b>Betonarme yapılar</span>
+      <span><b>ÇYY 2018</b>Çelik yapılar yönetmeliği</span>
+      <span><b>TS 825</b>Binalarda ısı yalıtımı</span>
+      <span><b>BEP-TR</b>Enerji kimlik belgesi</span>
+      <span><b>6331</b>İş sağlığı ve güvenliği</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="surec">
+  <div class="wrap">
+    <div class="shead"><div><span class="eyebrow rv">Çalışma şeklimiz</span><h2 class="split">İlk kahveden anahtar teslimine</h2></div><p class="mute rv">Her adımda kiminle konuştuğunuzu, neyin ne zaman yapılacağını bilirsiniz.</p></div>
+    <ol class="steps" id="steps">
+      <li class="step"><div class="c">01</div><h3>Keşif</h3><p>Arsayı birlikte geziyor, ihtiyacınızı ve bütçenizi dinliyoruz. Zemin ve imar durumunu inceliyoruz.</p><span class="d">Ücretsiz ilk görüşme</span></li>
+      <li class="step"><div class="c">02</div><h3>Tasarım ve 3D</h3><p>Mimari konsept, 3D model ve görsellerle yapınızı inşaattan önce görürsünüz.</p><span class="d">3D · 360°</span></li>
+      <li class="step"><div class="c">03</div><h3>Proje ve ruhsat</h3><p>Statik, mimari, elektrik ve mekanik projeler hazırlanır, ruhsat süreci takip edilir.</p><span class="d">Tek muhatap</span></li>
+      <li class="step"><div class="c">04</div><h3>Şantiye</h3><p>Kendi ekibimiz ve makinelerimizle inşaat. Süreç boyunca ilerlemeden düzenli haberdar olursunuz.</p><span class="d">İSG kurallarına uygun</span></li>
+      <li class="step"><div class="c">05</div><h3>Teslim</h3><p>Kontroller, iskân ve anahtar teslimi. Teslimden sonra da bir telefon kadar yakınız.</p><span class="d">Anahtar teslim</span></li>
+    </ol>
   </div>
 </section>
 
@@ -306,6 +540,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </form>
   </div>
 </section>
+
+<div class="fab" id="fab">
+  <a class="wa" href="https://wa.me/905357167901?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></a>
+  <button class="top" id="toTop" type="button" aria-label="Başa dön"><svg class="r" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/></svg>↑</button>
+</div>
 
 <footer><div class="wrap"><span>© <span id="yr"></span> Yalçınsoy İnş. Müh. Mim. San. Tic. Ltd. Şti.</span><span>Ayvacık / Çanakkale</span></div></footer>
 
@@ -392,6 +631,76 @@ document.getElementById('form').addEventListener('submit',e=>{
  location.href='mailto:info@yalcinsoy.com?subject='+encodeURIComponent('Teklif talebi: '+v('f-tur'))+'&body='+encodeURIComponent(body);
  note.textContent='E-posta uygulamanız açılıyor. Açılmazsa bize info@yalcinsoy.com adresinden ya da +90 535 716 79 01 numarasından ulaşabilirsiniz.';
 });
+
+/* ---------- preloader + hero letters ---------- */
+const pre=document.getElementById('pre');
+const t0=performance.now();
+const done=()=>{const w=Math.max(0,1500-(performance.now()-t0));setTimeout(()=>{pre.classList.add('out');document.body.classList.add('ready');setTimeout(()=>pre.remove(),1100)},reduce?0:w)};
+if(document.readyState==='complete')done();else{addEventListener('load',done,{once:true});setTimeout(done,3500)}
+
+/* ---------- split headings into words ---------- */
+document.querySelectorAll('.split').forEach(h=>{let i=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="sw"><span style="--i:${i++}">${w}</span></span>`).join(' ')});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.split').forEach(el=>io2.observe(el));
+
+/* ---------- counters ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+ e.target.querySelectorAll('[data-to]').forEach((el,k)=>{const to=+el.dataset.to,d=1800,st=performance.now()+k*120;
+  const tick=now=>{const t=cl((now-st)/d);el.textContent=Math.round(to*(1-Math.pow(1-t,4)));if(t<1)requestAnimationFrame(tick)};
+  if(reduce)el.textContent=to;else requestAnimationFrame(tick)})}),{threshold:.4});
+document.querySelectorAll('.stats').forEach(el=>cio.observe(el));
+
+/* ---------- spotlight + tilt ---------- */
+const fine=matchMedia('(pointer:fine)').matches;
+document.querySelectorAll('.diff').forEach(d=>d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');d.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+if(fine&&!reduce){
+ document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*7)+'deg');c.style.setProperty('--rx',(-y*7)+'deg')});
+  c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+ document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+ /* custom cursor */
+ const cur=document.getElementById('cur'),dot=document.getElementById('dot');let mx=-100,my=-100,cx=-100,cy=-100;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;cur.style.opacity=dot.style.opacity=1},{passive:true});
+ document.addEventListener('pointerleave',()=>{cur.style.opacity=dot.style.opacity=0});
+ const loop=()=>{cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+ document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button,.gal,.ly'))});
+}
+
+/* ---------- exploded wall section ---------- */
+const stack=document.getElementById('stack'),lys=[...stack.querySelectorAll('.ly')],lgb=[...document.querySelectorAll('#legend button')];
+let pinned=-1;
+const setL=i=>{lys.forEach(l=>l.classList.toggle('on',+l.dataset.l===i));lgb.forEach(b=>b.classList.toggle('on',+b.dataset.l===i));stack.classList.toggle('has',i>=0)};
+lgb.forEach(b=>{b.addEventListener('click',()=>{pinned=+b.dataset.l;setL(pinned)});b.addEventListener('mouseenter',()=>setL(+b.dataset.l));b.addEventListener('mouseleave',()=>setL(pinned))});
+lys.forEach(l=>l.addEventListener('click',()=>{pinned=+l.dataset.l;setL(pinned)}));
+setL(0);pinned=0;
+const tech=document.getElementById('teknik'),steps=document.getElementById('steps'),stepEls=[...steps.children];
+const fab=document.getElementById('fab'),toTop=document.getElementById('toTop');
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+let lastAuto=-1;
+const frame2=()=>{
+ const vh=innerHeight;
+ /* explode as the section crosses the viewport */
+ const r=stack.getBoundingClientRect();const k=reduce?1:cl((vh-r.top)/(vh*0.9));
+ const gap=8+58*(1-Math.pow(1-k,3));
+ lys.forEach((l,i)=>{const n=4-i;l.style.setProperty('--z',((n-2)*gap)+'px')});
+ /* auto-highlight layer while scrolling through, unless user picked one */
+ const a=Math.min(4,Math.floor(cl((vh*.55-r.top)/(r.height*.9))*5));
+ if(a!==lastAuto&&r.top<vh*.55&&r.bottom>0){lastAuto=a;pinned=a;setL(a)}
+ /* process line */
+ const sr=steps.getBoundingClientRect(),pp=cl((vh*.8-sr.top)/(sr.height+vh*.2));
+ steps.style.setProperty('--pp',pp);
+ stepEls.forEach((s,i)=>s.classList.toggle('on',pp>=(innerWidth>900?i/4.4:i/5)-.001&&pp>0));
+ /* floating buttons */
+ const max=document.documentElement.scrollHeight-vh;
+ fab.classList.toggle('on',scrollY>vh*1.2);
+ toTop.style.setProperty('--so',157*(1-scrollY/max));
+};
+let t2=false;
+addEventListener('scroll',()=>{if(!t2){t2=true;requestAnimationFrame(()=>{t2=false;frame2()})}},{passive:true});
+addEventListener('resize',frame2);frame2();
+
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
