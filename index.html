@@ -857,23 +857,22 @@ addEventListener('resize',frameR);frameR();
 
 /* ---------- background music: "Kış" – keman ve yaylılar, Vivaldi'nin Kış'ından esinlenen özgün parça ---------- */
 {
-const btn=document.getElementById('mus'),lab=document.getElementById('musT'),LEN=88.9,VOL=.32;
-let ctx,gain,buf,src,on=false,loading=null;
+const btn=document.getElementById('mus'),lab=document.getElementById('musT'),VOL=.35;
+const au=new Audio('audio/kis.mp3');au.loop=true;au.preload='none';au.playsInline=true;au.setAttribute('playsinline','');
+let on=false,fade=0;
 const store=v=>{try{localStorage.setItem('ylc-muzik',v)}catch(e){}};
 const label=()=>{btn.setAttribute('aria-pressed',on);lab.innerHTML=(on?'Müziği kapat':'Müziği aç')+'<small>Kış · Vivaldi\'den esinlenme</small>'};
-const load=()=>loading||(loading=(async()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);
- const r=await fetch('audio/kis.mp3');buf=await ctx.decodeAudioData(await r.arrayBuffer())})());
-async function play(){on=true;label();store('on');
- try{await load();await ctx.resume();if(!on)return;
-  if(!src){src=ctx.createBufferSource();src.buffer=buf;src.loop=true;const lead=Math.max(0,buf.duration-LEN);const ls=Math.min(lead,.0251);src.loopStart=ls;src.loopEnd=ls+Math.min(LEN,buf.duration);src.connect(gain);src.start(0,ls)}
-  const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(VOL,t+1.6)}
- catch(e){on=false;label()}}
-function stop(save=true){on=false;label();if(save)store('off');if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.7);setTimeout(()=>{if(!on&&ctx)ctx.suspend()},800)}
+const ramp=(to,ms,done)=>{clearInterval(fade);const from=au.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{au.volume=from+(to-from)*k}catch(e){}if(k>=1){clearInterval(fade);done&&done()}},40)};
+function play(){on=true;label();store('on');try{au.volume=0}catch(e){}
+ /* play() dokunuşun içinde, beklemeden çağrılmalı: telefon tarayıcıları aksi halde sesi engeller */
+ const p=au.play();ramp(VOL,1600);
+ if(p&&p.catch)p.catch(()=>{on=false;label()})}
+function stop(save=true){on=false;label();if(save)store('off');ramp(0,700,()=>{if(!on)au.pause()})}
 btn.addEventListener('click',()=>on?stop():play());
 /* daha önce açan ziyaretçi için ilk dokunuşta kaldığı yerden başlat (tarayıcılar sesi ancak bir dokunuştan sonra açar) */
 let pref='off';try{pref=localStorage.getItem('ylc-muzik')||'off'}catch(e){}
 if(pref==='on'){const first=e=>{if(e.target.closest&&e.target.closest('#mus'))return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!on)play()};addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)}
-document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on)au.play().catch(()=>{})});
 }
 
 document.getElementById('yr').textContent=new Date().getFullYear();
